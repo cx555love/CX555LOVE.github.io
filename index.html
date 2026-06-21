@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>中华龙源·濮阳 | 河南濮阳市城市简介</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            scroll-behavior: smooth;
+        }
+        body {
+            background-color: #ffffff;
+            color: #111111;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        /* 容器 */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        /* 导航栏 */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 28px 0;
+        }
+        .logo {
+            font-size: 30px;
+            font-weight: 700;
+            letter-spacing: -1px;
+            color: #111;
+        }
+        .menu-icon {
+            width: 24px;
+            height: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            cursor: pointer;
+        }
+        .menu-icon span {
+            width: 100%;
+            height: 2px;
+            background-color: #888;
+            transition: 0.3s;
+        }
+        .menu-icon:hover span {
+            background-color: #111;
+        }
+        /* Hero 首屏 */
+        .hero {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+            padding: 60px 0;
+            background-color: #f6f4f4;
+            border-radius: 20px;
+            margin: 20px 0;
+        }
+        .hero-text {
+            padding: 0 20px;
+        }
+        .hero-text h1 {
+            font-size: 36px;
+            font-weight: 500;
+            margin-bottom: 12px;
+            line-height: 1.3;
+        }
+        .hero-text h1 span {
+            font-weight: 700;
+            background: linear-gradient(90deg, #6366f1, #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero-text p {
+            font-size: 15px;
+            color: #555;
+            margin: 22px 0 42px;
+            max-width: 400px;
+            line-height: 1.7;
+        }
+        .cta-btn {
+            display: inline-block;
+            padding: 12px 28px;
+            background: #111;
+            color: #fff;
+            font-size: 14px;
+            font-weight: 500;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: all 0.3s;
+        }
+        .cta-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+        }
+        .hero-image {
+            width: 100%;
+            max-width: 460px;
+            justify-self: end;
+            border-radius: 16px;
+            object-fit: cover;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.07);
+        }
+        /* 历史人文模块 */
+        .experience {
+            padding: 70px 0;
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 60px;
+        }
+        .exp-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 32px;
+        }
+        .exp-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .exp-item {
+            display: flex;
+            gap: 24px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+            align-items: center;
+        }
+        .exp-date {
+            font-size: 13px;
+            color: #888;
+            min-width: 130px;
+        }
+        .exp-role {
+            font-size: 17px;
+            font-weight: 500;
+        }
+        .exp-side-image {
+            width: 100%;
+            height: auto;
+            border-radius: 14px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.06);
+        }
+        .exp-side-caption {
+            font-size: 13px;
+            color: #666;
+            margin-top: 16px;
+            line-height: 1.6;
+        }
+        /* 景点特产模块 */
+        .projects {
+            padding-bottom: 90px;
+        }
+        .project-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 36px;
+        }
+        .project-title {
+            font-size: 22px;
+            font-weight: 600;
+        }
+        .project-subtitle {
+            font-size: 13px;
+            color: #888;
+            margin-top: 6px;
+        }
+        .project-filters {
+            display: flex;
+            gap: 28px;
+            font-size: 15px;
+            color: #888;
+        }
+        .project-filters span {
+            cursor: pointer;
+            padding: 4px 0;
+            transition: 0.3s;
+        }
+        .project-filters .active {
+            color: #111;
+            font-weight: 600;
+            border-bottom: 2px solid #111;
+        }
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 28px;
+            margin-bottom: 40px;
+        }
+        .project-card {
+            position: relative;
+            overflow: hidden;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: 0.35s;
+        }
+        .project-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.1);
+        }
+        .project-card img {
+            width: 100%;
+            height: 320px;
+            object-fit: cover;
+            display: block;
+            transition: 0.4s;
+        }
+        .project-card:hover img {
+            transform: scale(1.04);
+        }
+        .project-overlay {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            background-color: #fff;
+            padding: 14px 20px;
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+        .project-name {
+            font-size: 15px;
+            font-weight: 500;
+        }
+        .project-stats {
+            display: flex;
+            gap: 16px;
+            font-size: 12px;
+            color: #777;
+        }
+        .more-project {
+            display: block;
+            text-align: right;
+            color: #333;
+            font-size: 15px;
+            font-weight: 500;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+        .more-project:hover {
+            color: #6366f1;
+        }
+        /* 城市荣誉栏 */
+        .clients {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 30px;
+            padding: 50px 0;
+            border-top: 1px solid #eee;
+            border-bottom: 1px solid #eee;
+        }
+        .client-logo {
+            font-size: 16px;
+            font-weight: 500;
+            color: #555;
+            opacity: 0.65;
+            transition: opacity 0.3s;
+        }
+        .client-logo:hover {
+            opacity: 1;
+        }
+        /* 文旅联系区块 */
+        #contact {
+            padding: 60px 0;
+            text-align: center;
+        }
+        .contact-title {
+            font-size: 26px;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+        .contact-desc {
+            font-size: 15px;
+            color: #666;
+            max-width: 500px;
+            margin: 0 auto 30px;
+        }
+        /* 页脚 */
+        footer {
+            padding: 40px 0 50px;
+            text-align: center;
+        }
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            font-size: 14px;
+            color: #777;
+        }
+        .social-links a {
+            color: #777;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+        .social-links a:hover {
+            color: #6366f1;
+            transform: translateY(-2px);
+        }
+        /* 响应式适配 */
+        @media (max-width: 768px) {
+            .hero {
+                grid-template-columns: 1fr;
+                padding: 40px 20px;
+                text-align: center;
+            }
+            .hero-text p {
+                margin: 20px auto 30px;
+            }
+            .hero-image {
+                justify-self: center;
+                max-width: 100%;
+            }
+            .experience {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            .project-grid {
+                grid-template-columns: 1fr;
+            }
+            .project-card img {
+                height: 260px;
+            }
+            .project-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 16px;
+            }
+            .project-filters {
+                width: 100%;
+                justify-content: space-between;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container>
+        <!-- 导航栏 -->
+        <nav>
+            <div class="logo">濮</div>
+            <div class="menu-icon">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+
+        <!-- Hero 首屏 濮阳总介绍 -->
+        <section class="hero">
+            <div class="hero-text">
+                <h1>中华龙源 · 濮阳<br>
+                    <span>中华龙都发源地 | 国家历史文化名城</span>
+                </h1>
+                <p>濮阳市地处豫鲁冀三省交界，上古颛顼帝都，中华第一龙出土地。这里是戚城故地、红色革命老区，兼具龙文化底蕴、黄河湿地风光与特色美食，中原知名文旅城市。</p>
+                <a href="#" class="cta-btn">走进濮阳文旅</a>
+            </div>
+            <img src="https://picsum.photos/seed/puyang-city/600/800" alt="濮阳城市风光" class="hero-image">
+        </section>
+
+        <!-- 历史人文模块：历史沿革+历代名人 -->
+        <section class="experience">
+            <div>
+                <div class="exp-title">千年龙乡 文脉悠长</div>
+                <div class="exp-list">
+                    <div class="exp-item">
+                        <div class="exp-date">上古五帝</div>
+                        <div class="exp-role">颛顼建都帝丘，华夏文明发祥</div>
+                    </div>
+                    <div class="exp-item">
+                        <div class="exp-date">春秋战国</div>
+                        <div class="exp-role">卫国都城戚城，孔子周游会盟地</div>
+                    </div>
+                    <div class="exp-item">
+                        <div class="exp-date">宋元明清</div>
+                        <div class="exp-role">黄河漕运重镇，文庙、古寺林立</div>
+                    </div>
+                    <div class="exp-item">
+                        <div class="exp-date">近代革命</div>
+                        <div class="exp-role">冀鲁豫边区革命根据地核心</div>
+                    </div>
+                    <div class="exp-item">
+                        <div class="exp-date">当代</div>
+                        <div class="exp-role">中华龙文化名城、石油工业新城</div>
+                    </div>
+                </div>
+            </div>
+            <div>
+                <img src="https://picsum.photos/seed/puyang-dragon/400/300" alt="中华第一龙文物" class="exp-side-image">
+                <p class="exp-side-caption">西水坡出土六千余年蚌塑龙，被誉为中华第一龙；境内戚城、回銮碑、单拐革命旧址等国家级文物遍布。</p>
+            </div>
+        </section>
+
+        <!-- 景点特产板块 -->
+        <section class="projects">
+            <div class="project-header">
+                <div>
+                    <div class="project-title">风物濮阳 · 名胜与特产</div>
+                    <div class="project-subtitle">龙文化古迹、黄河湿地、特色农产、豫北美食</div>
+                </div>
+                <div class="project-filters">
+                    <span class="active">全部</span>
+                    <span>历史古迹</span>
+                    <span>湿地风光</span>
+                    <span>风味美食</span>
+                </div>
+            </div>
+            <div class="project-grid">
+                <div class="project-card">
+                    <img src="https://picsum.photos/seed/puyang-xishipo/600/450" alt="西水坡遗址">
+                    <div class="project-overlay">
+                        <div class="project-name">西水坡遗址（中华第一龙）</div>
+                        <div class="project-stats">
+                            <span>🐉 龙文化圣地</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <img src="https://picsum.photos/seed/puyang-qicheng/600/450" alt="戚城文物景区">
+                    <div class="project-overlay">
+                        <div class="project-name">戚城春秋古城景区</div>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <img src="https://picsum.photos/seed/puyang-huanghe/600/450" alt="黄河湿地">
+                    <div class="project-overlay">
+                        <div class="project-name">黄河湿地自然保护区</div>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <img src="https://picsum.photos/seed/puyang-shanguai/600/450" alt="单拐革命旧址">
+                    <div class="project-overlay">
+                        <div class="project-name">单拐冀鲁豫革命旧址</div>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <img src="https://picsum.photos/seed/puyang-food/600/450" alt="濮阳特色美食">
+                    <div class="project-overlay">
+                        <div class="project-name">裹凉皮、濮城滑脊汤、糟鱼</div>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <img src="https://picsum.photos/seed/puyang-youjian/600/450" alt="油田工业景区">
+                    <div class="project-overlay">
+                        <div class="project-name">中原油田工业研学基地</div>
+                    </div>
+                </div>
+            </div>
+            <a href="#" class="more-project">更多濮阳风物 →</a>
+        </section>
+
+        <!-- 城市荣誉标签 -->
+        <section class="clients">
+            <div class="client-logo">中华龙都</div>
+            <div class="client-logo">国家历史文化名城</div>
+            <div class="client-logo">中国优秀旅游城市</div>
+            <div class="client-logo">冀鲁豫红色老区</div>
+            <div class="client-logo">国家园林城市</div>
+        </section>
+
+        <!-- 文旅介绍板块 -->
+        <section id="contact">
+            <h2 class="contact-title">一蚌藏龙脉，一河润濮阳</h2>
+            <p class="contact-desc">六千载龙文明发源地，黄河穿城而过，古城、湿地、红色旧址、特色小吃一应俱全，适合研学、观光、休闲旅行。</p>
+            <a href="#contact" class="cta-btn">了解濮阳旅游攻略</a>
+        </section>
+
+        <!-- 页脚 -->
+        <footer>
+            <div class="social-links">
+                <a href="#">濮阳龙文化介绍</a>
+                <a href="#">历史古迹游览</a>
+                <a href="#">黄河湿地风光</a>
+                <a href="#">红色研学路线</a>
+            </div>
+        </footer>
+    </div>
+</body>
+</html>
